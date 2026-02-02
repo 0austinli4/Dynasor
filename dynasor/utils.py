@@ -2,6 +2,8 @@ import json
 import random
 import numpy as np
 import torch
+import os
+from pathlib import Path
 
 
 def load_json(path):
@@ -57,6 +59,12 @@ def get_GPQA_multiple_choice_answers(data):
 
 
 def load_dataset(dataset_name):
+    # Get the base directory for data files
+    # Try multiple locations: benchmark/TokenDeprivation/data or ./data
+    base_dir = Path(__file__).parent.parent / "benchmark" / "TokenDeprivation" / "data"
+    if not base_dir.exists():
+        base_dir = Path("./data")
+
     if dataset_name == "GPQADiamond":
         import datasets
 
@@ -78,11 +86,11 @@ def load_dataset(dataset_name):
         return rows
 
     elif dataset_name == "amc23":
-        return load_jsonl("./data/amc23/test.jsonl")
+        return load_jsonl(str(base_dir / "amc23" / "test.jsonl"))
     elif dataset_name == "aime24":
-        return load_jsonl("./data/aime24/test.jsonl")
+        return load_jsonl(str(base_dir / "aime24" / "test.jsonl"))
     elif dataset_name == "math500":
-        return load_jsonl("./data/math500/test.jsonl")
+        return load_jsonl(str(base_dir / "math500" / "test.jsonl"))
     else:
         raise ValueError(f"Invalid dataset: {dataset_name}")
 
